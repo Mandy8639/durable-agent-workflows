@@ -5,5 +5,7 @@ __pycache__/
 out/
 eval/results/*/eval.db*
 eval/results/*/workspaces/
+eval/results/matching-*/eval.db*
 .env
 *.egg-info/
+web/node_modules/

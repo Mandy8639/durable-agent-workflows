@@ -1,4 +1,4 @@
-"""Command line: run, resume, list, show, eval, workflows.
+"""Command line: run, resume, list, show, eval, match-eval, mcp, workflows.
 
 The SQLite file plus these commands are the whole observability story.
 """
@@ -134,6 +134,18 @@ def cmd_eval(args) -> int:
     return killeval.main(reps=args.reps, only=args.only, out=args.out)
 
 
+def cmd_match_eval(args) -> int:
+    from daw import matcheval
+
+    return matcheval.main(out=args.out, emit_demo_data=args.emit_demo_data)
+
+
+def cmd_mcp(args) -> int:
+    from daw import matchtools
+
+    return matchtools.main()
+
+
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--db", default=DEFAULT_DB, help=f"SQLite checkpoint file (default {DEFAULT_DB})")
@@ -176,6 +188,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--only", nargs="*", help="subset of workflow names (for debugging only)")
     sp.add_argument("--out", help="results directory (default eval/results/<timestamp>)")
     sp.set_defaults(fn=cmd_eval)
+
+    sp = sub.add_parser("match-eval", help="run the frozen entity-resolution suite")
+    sp.add_argument("--out", help="results directory (default eval/results/matching-<timestamp>)")
+    sp.add_argument("--emit-demo-data", help="also write the demo snapshot JSON to this path")
+    sp.set_defaults(fn=cmd_match_eval)
+
+    sp = sub.add_parser("mcp", help="serve the entity-resolution tools over MCP (stdio)")
+    sp.set_defaults(fn=cmd_mcp)
     return p
 
 

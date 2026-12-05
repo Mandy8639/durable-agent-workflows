@@ -129,6 +129,100 @@ commits the engine makes per step
   live demo, see below). The default run and resume path that the eval
   exercises did not change.
 
+## Extension: entity resolution (record matching)
+
+Added 2026-12-04. A second workflow on the same engine, built for the
+CompStak AI Agent Engineer posting (data workflows: submission triage,
+property-ownership resolution, data-quality fixes). It resolves one messy
+submission at a time against a candidate registry:
+
+```
+lookup -> score -> verify -> route -> write_back
+```
+
+- **lookup** — a blocking pre-filter (shared ZIP, parcel, phone, city +
+  street number, or a name token). Nothing outside the block is scored.
+- **score** — a deterministic matcher ([`daw/matching.py`](daw/matching.py)):
+  owner-name similarity (token Jaccard + sequence ratio, legal suffixes
+  normalized away) and address similarity (number, street tokens with
+  abbreviation/ordinal normalization, ZIP, city, state, unit), plus parcel
+  and phone signals. Every score comes with a per-field evidence list.
+  Two conflicts cap the score no matter how well the rest matches: a
+  **different parcel id** (cap 0.39 — a different property until a human
+  says otherwise) and a **different unit/suite** (cap 0.84).
+- **verify** — the submission's cited evidence (deed / lease / tax-record
+  references) is checked against an evidence index. A reference that is
+  unknown, mistyped, or belongs to a different parcel is **fabricated
+  evidence**. It does not change the score; it changes the routing.
+- **route** — score ≥ 0.85 with clean evidence auto-resolves; 0.45–0.85,
+  two candidates within 0.05 of each other, or any fabricated evidence
+  goes to the **human review queue**; below 0.45 is no match. The decision
+  record — decision, confidence, reasons, evidence, alternatives — is the
+  audit trail, and it is checkpointed like every other step output.
+- **write_back** — the gate. A write is recorded only for an auto-resolved
+  decision or a review decision with a named human approval on record;
+  anything else writes nothing (`pending_approval` / `no_write`). Each
+  write carries an idempotency key, and a replayed write is reported
+  `already_written`, never duplicated — the same contract the engine asks
+  of any step with side effects.
+
+The same three operations are also served as **MCP tools**
+([`daw/matchtools.py`](daw/matchtools.py), stdlib JSON-RPC over stdio,
+`python3 -m daw mcp`): `entity_lookup`, `match_entities`,
+`propose_write_back`. Tools and workflow share `daw/matching.py`, so both
+paths reach identical decisions.
+
+### Frozen eval for the extension
+
+[`eval/matching.json`](eval/matching.json) holds 27 cases, hash-locked by
+[`eval/matching.sha256`](eval/matching.sha256) the same way as the kill
+suite (the loader refuses a modified file). Expectations — decision,
+matched entity, fabricated-evidence flag, write-back status — were written
+as ground truth before the matcher was run against them. Each case runs
+twice through the real engine; both runs must agree with each other and
+with the expectation. Results from
+[`eval/results/matching-run-1`](eval/results/matching-run-1/report.md),
+2026-12-04, Linux x86_64, Python 3.12.3:
+
+| Category | Cases | Passed |
+|---|---|---|
+| exact | 5 | 5/5 |
+| variant (suffixes, abbreviations, typos, reordering) | 6 | 6/6 |
+| non-match (similar names, parcel conflict, other city, unit conflict, unrelated) | 5 | 5/5 |
+| missing fields (no parcel/phone, no street number, no owner name, no ZIP/city) | 5 | 5/5 |
+| fabricated evidence (unknown ref, wrong parcel, type mismatch, fabricated-but-approved) | 4 | 4/4 |
+| review queue (approved write, ambiguous duplicate records) | 2 | 2/2 |
+| **Total** | **27** | **27/27** |
+
+The four perfect-score fabricated-evidence cases are the point of the
+suite: a submission can match a record exactly and still never be
+auto-merged, because its proof was invented. One of the four is written —
+after a named human approved it anyway, through the gate.
+
+A static demo of the eval snapshot (every case, its evidence table, the
+review queue) is in [`docs/`](docs/), built from [`web/`](web/) with Vite
+(`base: "./"`, snapshot bundled at build time, no server):
+<https://mandy8639.github.io/durable-agent-workflows/>
+
+### What this extension does not claim
+
+- **The corpus is synthetic.** 27 hand-written CRE-style records
+  (submissions, candidate registries, an evidence index) invented for this
+  eval. It is not real CompStak data, not production traffic, and the
+  27/27 says the workflow implements the stated policy on these cases —
+  nothing about match accuracy on real-world data at scale.
+- **The matcher is a deterministic scorer, not a learned model.** No
+  embeddings, no model calls, no training data. Thresholds (0.85 / 0.45)
+  are policy choices stated in the code, not fitted values.
+- **No AWS, Bedrock or AgentCore claim.** The workflow runs on this local
+  engine and a stdio MCP server. Nothing here ran on Amazon Bedrock or
+  AgentCore, and this build does not close that gap — it demonstrates the
+  workflow shape (MCP tools, human review, gated write-backs, evals as
+  code) that such a platform would host.
+- The write-back writes into the run's own checkpointed output, not into
+  an external system of record; the gate and the idempotency contract are
+  what is being demonstrated.
+
 ## Architecture
 
 ```
@@ -212,8 +306,11 @@ python3 -m daw resume <run-id> --retry-failed     # reopen a FAILED run: fresh a
 python3 -m daw show <run-id>                      # per-step status, attempts, timings, outputs, errors
 
 python3 -m daw eval                               # the frozen kill-test suite (~11 min), prints the table
+python3 -m daw match-eval                         # the frozen entity-resolution suite (27 cases, ~25 s)
+python3 -m daw run demo/entity-resolution         # one sample submission through the matching workflow
+python3 -m daw mcp                                # serve the matching tools over MCP (stdio)
 python3 -m daw.bench                              # checkpoint cost micro-benchmark
-python3 -m unittest discover -s tests -t .        # 32 tests, ~11 s, no model calls
+python3 -m unittest discover -s tests -t .        # 65 tests, ~25 s, no model calls
 ```
 
 State lives in `.daw/daw.db` (or wherever `--db` / `DAW_DB` points). Running
@@ -286,8 +383,18 @@ daw/cli.py         run, resume, list, show, eval, workflows
 daw/killeval.py    kill-test harness and report
 daw/bench.py       checkpoint cost micro-benchmark
 daw/fakesteps.py   deterministic fake steps that write the execution ledger
+daw/matching.py    deterministic record matcher: scoring, evidence, routing, write-back gate
+daw/matchsteps.py  entity-resolution workflow steps (lookup, score, verify, route, write_back)
+daw/matchtools.py  MCP server (stdio) exposing the matching tools
+daw/matchspec.py   frozen matching-suite loader (hash-checked, like evalspec)
+daw/matcheval.py   entity-resolution eval harness and report
 eval/workflows.json    the 20 frozen workflows (data), with workflows.sha256
-eval/results/          run-2 (reported), run-1 (superseded): report, results.json, ledgers, logs
+eval/matching.json     the 27 frozen matching cases (data), with matching.sha256
+eval/results/          run-2 (reported), run-1 (superseded): report, results.json, ledgers, logs;
+                       matching-run-1: the entity-resolution eval report
 demo/              research-brief agent, OpenRouter / fake model client, fixture page, sample-brief.md
-tests/             engine, sandbox, store, frozen-suite tests (including a real SIGKILL + resume)
+web/               Vite source for the GitHub Pages demo (frozen eval snapshot)
+docs/              built demo, served by GitHub Pages
+tests/             engine, sandbox, store, frozen-suite tests (including a real SIGKILL + resume);
+                   matching, match-steps, MCP-tool and suite tests
 ```

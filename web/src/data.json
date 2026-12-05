@@ -1,0 +1,3100 @@
+{
+  "cases": [
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        },
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        }
+      ],
+      "category": "exact",
+      "name": "exact-parcel-evidence",
+      "result": {
+        "alternatives": [],
+        "confidence": 1.0,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Hudson Yards Realty LLC",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Hudson Yards Realty LLC",
+            "verdict": "match"
+          },
+          {
+            "candidate": "550",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "550",
+            "verdict": "match"
+          },
+          {
+            "candidate": "west 34 street",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "west 34 street",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10001",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10001",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-1001",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-1001",
+            "verdict": "match"
+          },
+          {
+            "candidate": "212-555-0147",
+            "detail": "phone identical: +0.06",
+            "field": "phone",
+            "submission": "212-555-0147",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-1001",
+        "reasons": [
+          "score 1.00 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-001",
+        "write_detail": "write 5a1c7d09dd386094 recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 1.0,
+            "entity_id": "ENT-1001",
+            "idempotency_key": "5a1c7d09dd386094",
+            "submission_id": "SUB-001"
+          }
+        ]
+      },
+      "submission": {
+        "city": "New York",
+        "evidence_refs": [
+          {
+            "ref": "DOC-1001",
+            "type": "deed"
+          }
+        ],
+        "owner_name": "Hudson Yards Realty LLC",
+        "parcel_id": "P-1001",
+        "phone": "212-555-0147",
+        "state": "NY",
+        "street_address": "550 West 34th Street",
+        "submission_id": "SUB-001",
+        "zip": "10001"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        }
+      ],
+      "category": "exact",
+      "name": "exact-plain",
+      "result": {
+        "alternatives": [],
+        "confidence": 1.0,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Garden State Logistics LP",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Garden State Logistics LP",
+            "verdict": "match"
+          },
+          {
+            "candidate": "88",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "88",
+            "verdict": "match"
+          },
+          {
+            "candidate": "harbor boulevard",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "harbor boulevard",
+            "verdict": "match"
+          },
+          {
+            "candidate": "07310",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "07310",
+            "verdict": "match"
+          },
+          {
+            "candidate": "Jersey City",
+            "detail": "city",
+            "field": "city",
+            "submission": "Jersey City",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NJ",
+            "detail": "state",
+            "field": "state",
+            "submission": "NJ",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-2002",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-2002",
+            "verdict": "match"
+          },
+          {
+            "candidate": "201-555-0119",
+            "detail": "phone identical: +0.06",
+            "field": "phone",
+            "submission": "201-555-0119",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-2002",
+        "reasons": [
+          "score 1.00 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-002",
+        "write_detail": "write e707ed39afd42cdb recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 1.0,
+            "entity_id": "ENT-2002",
+            "idempotency_key": "e707ed39afd42cdb",
+            "submission_id": "SUB-002"
+          }
+        ]
+      },
+      "submission": {
+        "city": "Jersey City",
+        "owner_name": "Garden State Logistics LP",
+        "parcel_id": "P-2002",
+        "phone": "201-555-0119",
+        "state": "NJ",
+        "street_address": "88 Harbor Blvd",
+        "submission_id": "SUB-002",
+        "zip": "07310"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        }
+      ],
+      "category": "exact",
+      "name": "exact-phone-lease",
+      "result": {
+        "alternatives": [],
+        "confidence": 1.0,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Blue Peak Capital LLC",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Blue Peak Capital LLC",
+            "verdict": "match"
+          },
+          {
+            "candidate": "1200",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "1200",
+            "verdict": "match"
+          },
+          {
+            "candidate": "6 avenue",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "6 avenue",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10036",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10036",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-3003",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-3003",
+            "verdict": "match"
+          },
+          {
+            "candidate": "212-555-0193",
+            "detail": "phone identical: +0.06",
+            "field": "phone",
+            "submission": "212-555-0193",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-3003",
+        "reasons": [
+          "score 1.00 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-003",
+        "write_detail": "write 9a5bda5ba779e5ad recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 1.0,
+            "entity_id": "ENT-3003",
+            "idempotency_key": "9a5bda5ba779e5ad",
+            "submission_id": "SUB-003"
+          }
+        ]
+      },
+      "submission": {
+        "city": "New York",
+        "evidence_refs": [
+          {
+            "ref": "DOC-3003",
+            "type": "lease"
+          }
+        ],
+        "owner_name": "Blue Peak Capital LLC",
+        "parcel_id": "P-3003",
+        "phone": "212-555-0193",
+        "state": "NY",
+        "street_address": "1200 Sixth Avenue",
+        "submission_id": "SUB-003",
+        "zip": "10036"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "Newark",
+          "entity_id": "ENT-4004",
+          "owner_name": "Northgate Industrial Trust",
+          "parcel_id": "P-4004",
+          "phone": "973-555-0161",
+          "state": "NJ",
+          "street_address": "14 Foundry Row",
+          "zip": "07114"
+        },
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        }
+      ],
+      "category": "exact",
+      "name": "exact-warehouse",
+      "result": {
+        "alternatives": [],
+        "confidence": 1.0,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Northgate Industrial Trust",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Northgate Industrial Trust",
+            "verdict": "match"
+          },
+          {
+            "candidate": "14",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "14",
+            "verdict": "match"
+          },
+          {
+            "candidate": "foundry row",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "foundry row",
+            "verdict": "match"
+          },
+          {
+            "candidate": "07114",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "07114",
+            "verdict": "match"
+          },
+          {
+            "candidate": "Newark",
+            "detail": "city",
+            "field": "city",
+            "submission": "Newark",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NJ",
+            "detail": "state",
+            "field": "state",
+            "submission": "NJ",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-4004",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-4004",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-4004",
+        "reasons": [
+          "score 1.00 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-004",
+        "write_detail": "write 77ad5195073a7c29 recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 1.0,
+            "entity_id": "ENT-4004",
+            "idempotency_key": "77ad5195073a7c29",
+            "submission_id": "SUB-004"
+          }
+        ]
+      },
+      "submission": {
+        "city": "Newark",
+        "owner_name": "Northgate Industrial Trust",
+        "parcel_id": "P-4004",
+        "state": "NJ",
+        "street_address": "14 Foundry Row",
+        "submission_id": "SUB-004",
+        "zip": "07114"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "Austin",
+          "entity_id": "ENT-5005",
+          "owner_name": "Marlowe Retail Group Inc",
+          "parcel_id": "P-5005",
+          "phone": "512-555-0126",
+          "state": "TX",
+          "street_address": "901 Congress Avenue",
+          "zip": "78701"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        }
+      ],
+      "category": "exact",
+      "name": "exact-retail",
+      "result": {
+        "alternatives": [],
+        "confidence": 1.0,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Marlowe Retail Group Inc",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Marlowe Retail Group Inc",
+            "verdict": "match"
+          },
+          {
+            "candidate": "901",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "901",
+            "verdict": "match"
+          },
+          {
+            "candidate": "congress avenue",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "congress avenue",
+            "verdict": "match"
+          },
+          {
+            "candidate": "78701",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "78701",
+            "verdict": "match"
+          },
+          {
+            "candidate": "Austin",
+            "detail": "city",
+            "field": "city",
+            "submission": "Austin",
+            "verdict": "match"
+          },
+          {
+            "candidate": "TX",
+            "detail": "state",
+            "field": "state",
+            "submission": "TX",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-5005",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-5005",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-5005",
+        "reasons": [
+          "score 1.00 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-005",
+        "write_detail": "write cad6605028a1b7ee recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 1.0,
+            "entity_id": "ENT-5005",
+            "idempotency_key": "cad6605028a1b7ee",
+            "submission_id": "SUB-005"
+          }
+        ]
+      },
+      "submission": {
+        "city": "Austin",
+        "owner_name": "Marlowe Retail Group Inc",
+        "parcel_id": "P-5005",
+        "state": "TX",
+        "street_address": "901 Congress Avenue",
+        "submission_id": "SUB-005",
+        "zip": "78701"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        },
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        }
+      ],
+      "category": "variant",
+      "name": "variant-suffix-abbrev",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.879,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Hudson Yards Realty LLC",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Hudson Yards Realty",
+            "verdict": "match"
+          },
+          {
+            "candidate": "550",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "550",
+            "verdict": "match"
+          },
+          {
+            "candidate": "west 34 street",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "west 34 street",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10001",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10001",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-1001",
+            "detail": "parcel id absent on one side",
+            "field": "parcel_id",
+            "submission": null,
+            "verdict": "missing"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-1001",
+        "reasons": [
+          "score 0.88 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-006",
+        "write_detail": "write cb438d1f5c6edd6c recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 0.879,
+            "entity_id": "ENT-1001",
+            "idempotency_key": "cb438d1f5c6edd6c",
+            "submission_id": "SUB-006"
+          }
+        ]
+      },
+      "submission": {
+        "city": "New York",
+        "owner_name": "Hudson Yards Realty",
+        "state": "NY",
+        "street_address": "550 W 34th St",
+        "submission_id": "SUB-006",
+        "zip": "10001"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        }
+      ],
+      "category": "variant",
+      "name": "variant-typo-parcel",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.9143,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Blue Peak Capital LLC",
+            "detail": "token jaccard 0.50, sequence ratio 0.94 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Blue Peak Captial LLC",
+            "verdict": "partial"
+          },
+          {
+            "candidate": "1200",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "1200",
+            "verdict": "match"
+          },
+          {
+            "candidate": "6 avenue",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "6 avenue",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10036",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10036",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-3003",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-3003",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-3003",
+        "reasons": [
+          "score 0.91 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-007",
+        "write_detail": "write 324c61e5cf72877b recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 0.9143,
+            "entity_id": "ENT-3003",
+            "idempotency_key": "324c61e5cf72877b",
+            "submission_id": "SUB-007"
+          }
+        ]
+      },
+      "submission": {
+        "city": "New York",
+        "owner_name": "Blue Peak Captial LLC",
+        "parcel_id": "P-3003",
+        "state": "NY",
+        "street_address": "1200 6th Ave",
+        "submission_id": "SUB-007",
+        "zip": "10036"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        },
+        {
+          "city": "Newark",
+          "entity_id": "ENT-4004",
+          "owner_name": "Northgate Industrial Trust",
+          "parcel_id": "P-4004",
+          "phone": "973-555-0161",
+          "state": "NJ",
+          "street_address": "14 Foundry Row",
+          "zip": "07114"
+        }
+      ],
+      "category": "variant",
+      "name": "variant-address-full-words",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.879,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Garden State Logistics LP",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Garden State Logistics LP",
+            "verdict": "match"
+          },
+          {
+            "candidate": "88",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "88",
+            "verdict": "match"
+          },
+          {
+            "candidate": "harbor boulevard",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "harbor boulevard",
+            "verdict": "match"
+          },
+          {
+            "candidate": "07310",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "07310",
+            "verdict": "match"
+          },
+          {
+            "candidate": "Jersey City",
+            "detail": "city",
+            "field": "city",
+            "submission": "Jersey City",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NJ",
+            "detail": "state",
+            "field": "state",
+            "submission": "NJ",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-2002",
+            "detail": "parcel id absent on one side",
+            "field": "parcel_id",
+            "submission": null,
+            "verdict": "missing"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-2002",
+        "reasons": [
+          "score 0.88 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-008",
+        "write_detail": "write df29537283c28b3e recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 0.879,
+            "entity_id": "ENT-2002",
+            "idempotency_key": "df29537283c28b3e",
+            "submission_id": "SUB-008"
+          }
+        ]
+      },
+      "submission": {
+        "city": "Jersey City",
+        "owner_name": "Garden State Logistics LP",
+        "state": "NJ",
+        "street_address": "88 Harbor Boulevard",
+        "submission_id": "SUB-008",
+        "zip": "07310"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "Newark",
+          "entity_id": "ENT-4004",
+          "owner_name": "Northgate Industrial Trust",
+          "parcel_id": "P-4004",
+          "phone": "973-555-0161",
+          "state": "NJ",
+          "street_address": "14 Foundry Row",
+          "zip": "07114"
+        },
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        }
+      ],
+      "category": "variant",
+      "name": "variant-missing-zip",
+      "result": {
+        "alternatives": [],
+        "confidence": 1.0,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Northgate Industrial Trust",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Northgate Industrial Trust",
+            "verdict": "match"
+          },
+          {
+            "candidate": "14",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "14",
+            "verdict": "match"
+          },
+          {
+            "candidate": "foundry row",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "foundry row",
+            "verdict": "match"
+          },
+          {
+            "candidate": "07114",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "Newark",
+            "detail": "city",
+            "field": "city",
+            "submission": "Newark",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NJ",
+            "detail": "state",
+            "field": "state",
+            "submission": "NJ",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-4004",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-4004",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-4004",
+        "reasons": [
+          "score 1.00 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-009",
+        "write_detail": "write e5a71a697afc743e recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 1.0,
+            "entity_id": "ENT-4004",
+            "idempotency_key": "e5a71a697afc743e",
+            "submission_id": "SUB-009"
+          }
+        ]
+      },
+      "submission": {
+        "city": "Newark",
+        "owner_name": "Northgate Industrial Trust",
+        "parcel_id": "P-4004",
+        "state": "NJ",
+        "street_address": "14 Foundry Row",
+        "submission_id": "SUB-009"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        }
+      ],
+      "category": "variant",
+      "name": "variant-name-reorder",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.9794,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Hudson Yards Realty LLC",
+            "detail": "token jaccard 1.00, sequence ratio 0.63 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Realty Hudson Yards LLC",
+            "verdict": "partial"
+          },
+          {
+            "candidate": "550",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "550",
+            "verdict": "match"
+          },
+          {
+            "candidate": "west 34 street",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "west 34 street",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10001",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10001",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-1001",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-1001",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-1001",
+        "reasons": [
+          "score 0.98 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-010",
+        "write_detail": "write dfcf34c93966699f recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 0.9794,
+            "entity_id": "ENT-1001",
+            "idempotency_key": "dfcf34c93966699f",
+            "submission_id": "SUB-010"
+          }
+        ]
+      },
+      "submission": {
+        "city": "New York",
+        "owner_name": "Realty Hudson Yards LLC",
+        "parcel_id": "P-1001",
+        "state": "NY",
+        "street_address": "550 West 34th Street",
+        "submission_id": "SUB-010",
+        "zip": "10001"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "San Francisco",
+          "entity_id": "ENT-6006",
+          "owner_name": "Jose Alvarez Properties LLC",
+          "parcel_id": "P-6006",
+          "phone": "415-555-0172",
+          "state": "CA",
+          "street_address": "2200 Mission Street",
+          "zip": "94110"
+        },
+        {
+          "city": "Austin",
+          "entity_id": "ENT-5005",
+          "owner_name": "Marlowe Retail Group Inc",
+          "parcel_id": "P-5005",
+          "phone": "512-555-0126",
+          "state": "TX",
+          "street_address": "901 Congress Avenue",
+          "zip": "78701"
+        }
+      ],
+      "category": "variant",
+      "name": "variant-initial-vs-full-name",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.7319,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Jose Alvarez Properties LLC",
+            "detail": "token jaccard 0.50, sequence ratio 0.93 after suffix normalization",
+            "field": "owner_name",
+            "submission": "J. Alvarez Properties LLC",
+            "verdict": "partial"
+          },
+          {
+            "candidate": "2200",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "2200",
+            "verdict": "match"
+          },
+          {
+            "candidate": "mission street",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "mission street",
+            "verdict": "match"
+          },
+          {
+            "candidate": "94110",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "94110",
+            "verdict": "match"
+          },
+          {
+            "candidate": "San Francisco",
+            "detail": "city",
+            "field": "city",
+            "submission": "San Francisco",
+            "verdict": "match"
+          },
+          {
+            "candidate": "CA",
+            "detail": "state",
+            "field": "state",
+            "submission": "CA",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-6006",
+            "detail": "parcel id absent on one side",
+            "field": "parcel_id",
+            "submission": null,
+            "verdict": "missing"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-6006",
+        "reasons": [
+          "score 0.73 is in the review band [0.45, 0.85)"
+        ],
+        "submission_id": "SUB-011",
+        "write_detail": "in the review queue; no human approval recorded",
+        "write_status": "pending_approval",
+        "writes": []
+      },
+      "submission": {
+        "city": "San Francisco",
+        "owner_name": "J. Alvarez Properties LLC",
+        "state": "CA",
+        "street_address": "2200 Mission Street",
+        "submission_id": "SUB-011",
+        "zip": "94110"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        }
+      ],
+      "category": "non_match",
+      "name": "nonmatch-similar-name",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.3585,
+        "decision": "no_match",
+        "evidence": [
+          {
+            "candidate": "Hudson Yards Realty LLC",
+            "detail": "token jaccard 0.50, sequence ratio 0.72 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Hudson Yards Parking LLC",
+            "verdict": "partial"
+          },
+          {
+            "candidate": "550",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "75",
+            "verdict": "mismatch"
+          },
+          {
+            "candidate": "west 34 street",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "park place",
+            "verdict": "mismatch"
+          },
+          {
+            "candidate": "10001",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10007",
+            "verdict": "mismatch"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-1001",
+            "detail": "parcel id absent on one side",
+            "field": "parcel_id",
+            "submission": null,
+            "verdict": "missing"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": null,
+        "reasons": [
+          "best candidate scored 0.36, below the 0.45 review threshold"
+        ],
+        "submission_id": "SUB-012",
+        "write_detail": "no matched entity; nothing to write",
+        "write_status": "no_write",
+        "writes": []
+      },
+      "submission": {
+        "city": "New York",
+        "owner_name": "Hudson Yards Parking LLC",
+        "state": "NY",
+        "street_address": "75 Park Place",
+        "submission_id": "SUB-012",
+        "zip": "10007"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        },
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        }
+      ],
+      "category": "non_match",
+      "name": "nonmatch-parcel-conflict",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.39,
+        "decision": "no_match",
+        "evidence": [
+          {
+            "candidate": "Hudson Yards Realty LLC",
+            "detail": "token jaccard 0.00, sequence ratio 0.15 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Silverline Properties Inc",
+            "verdict": "mismatch"
+          },
+          {
+            "candidate": "550",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "550",
+            "verdict": "match"
+          },
+          {
+            "candidate": "west 34 street",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "west 34 street",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10001",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10001",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-1001",
+            "detail": "different parcels: score capped at 0.39",
+            "field": "parcel_id",
+            "submission": "P-9999",
+            "verdict": "mismatch"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": null,
+        "reasons": [
+          "best candidate scored 0.39, below the 0.45 review threshold"
+        ],
+        "submission_id": "SUB-013",
+        "write_detail": "no matched entity; nothing to write",
+        "write_status": "no_write",
+        "writes": []
+      },
+      "submission": {
+        "city": "New York",
+        "owner_name": "Silverline Properties Inc",
+        "parcel_id": "P-9999",
+        "state": "NY",
+        "street_address": "550 West 34th Street",
+        "submission_id": "SUB-013",
+        "zip": "10001"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        }
+      ],
+      "category": "non_match",
+      "name": "nonmatch-same-name-other-city",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.753,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Blue Peak Capital LLC",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Blue Peak Capital LLC",
+            "verdict": "match"
+          },
+          {
+            "candidate": "1200",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "1200",
+            "verdict": "match"
+          },
+          {
+            "candidate": "6 avenue",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "6 avenue",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10036",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "02110",
+            "verdict": "mismatch"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "Boston",
+            "verdict": "mismatch"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "MA",
+            "verdict": "mismatch"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-3003",
+            "detail": "parcel id absent on one side",
+            "field": "parcel_id",
+            "submission": null,
+            "verdict": "missing"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-3003",
+        "reasons": [
+          "score 0.75 is in the review band [0.45, 0.85)"
+        ],
+        "submission_id": "SUB-014",
+        "write_detail": "in the review queue; no human approval recorded",
+        "write_status": "pending_approval",
+        "writes": []
+      },
+      "submission": {
+        "city": "Boston",
+        "owner_name": "Blue Peak Capital LLC",
+        "state": "MA",
+        "street_address": "1200 Sixth Avenue",
+        "submission_id": "SUB-014",
+        "zip": "02110"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001B",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street, Suite 120",
+          "zip": "10001"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        }
+      ],
+      "category": "non_match",
+      "name": "nonmatch-unit-conflict",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.84,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Hudson Yards Realty LLC",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Hudson Yards Realty LLC",
+            "verdict": "match"
+          },
+          {
+            "candidate": "550",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "550",
+            "verdict": "match"
+          },
+          {
+            "candidate": "west 34 street",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "west 34 street",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10001",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10001",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": "120",
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": "900",
+            "verdict": "mismatch"
+          },
+          {
+            "candidate": "P-1001",
+            "detail": "parcel id absent on one side",
+            "field": "parcel_id",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "120",
+            "detail": "conflicting units: score capped at 0.84 (a human confirms)",
+            "field": "unit",
+            "submission": "900",
+            "verdict": "mismatch"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-1001B",
+        "reasons": [
+          "score 0.84 is in the review band [0.45, 0.85)"
+        ],
+        "submission_id": "SUB-015",
+        "write_detail": "in the review queue; no human approval recorded",
+        "write_status": "pending_approval",
+        "writes": []
+      },
+      "submission": {
+        "city": "New York",
+        "owner_name": "Hudson Yards Realty LLC",
+        "state": "NY",
+        "street_address": "550 West 34th Street, Suite 900",
+        "submission_id": "SUB-015",
+        "zip": "10001"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        },
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        }
+      ],
+      "category": "non_match",
+      "name": "nonmatch-unrelated",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.0,
+        "decision": "no_match",
+        "evidence": [],
+        "fabricated_evidence": [],
+        "matched_entity_id": null,
+        "reasons": [
+          "no candidates survived lookup"
+        ],
+        "submission_id": "SUB-016",
+        "write_detail": "no matched entity; nothing to write",
+        "write_status": "no_write",
+        "writes": []
+      },
+      "submission": {
+        "city": "Charleston",
+        "owner_name": "Oceanic Foods Inc",
+        "state": "SC",
+        "street_address": "12 Broad Street",
+        "submission_id": "SUB-016",
+        "zip": "29401"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "Austin",
+          "entity_id": "ENT-5005",
+          "owner_name": "Marlowe Retail Group Inc",
+          "parcel_id": "P-5005",
+          "phone": "512-555-0126",
+          "state": "TX",
+          "street_address": "901 Congress Avenue",
+          "zip": "78701"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        }
+      ],
+      "category": "missing_field",
+      "name": "missing-optional-ids",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.879,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Marlowe Retail Group Inc",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Marlowe Retail Group",
+            "verdict": "match"
+          },
+          {
+            "candidate": "901",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "901",
+            "verdict": "match"
+          },
+          {
+            "candidate": "congress avenue",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "congress avenue",
+            "verdict": "match"
+          },
+          {
+            "candidate": "78701",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "78701",
+            "verdict": "match"
+          },
+          {
+            "candidate": "Austin",
+            "detail": "city",
+            "field": "city",
+            "submission": "Austin",
+            "verdict": "match"
+          },
+          {
+            "candidate": "TX",
+            "detail": "state",
+            "field": "state",
+            "submission": "TX",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-5005",
+            "detail": "parcel id absent on one side",
+            "field": "parcel_id",
+            "submission": null,
+            "verdict": "missing"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-5005",
+        "reasons": [
+          "score 0.88 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-017",
+        "write_detail": "write e3c3ac704d2c94cb recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 0.879,
+            "entity_id": "ENT-5005",
+            "idempotency_key": "e3c3ac704d2c94cb",
+            "submission_id": "SUB-017"
+          }
+        ]
+      },
+      "submission": {
+        "city": "Austin",
+        "owner_name": "Marlowe Retail Group",
+        "state": "TX",
+        "street_address": "901 Congress Ave",
+        "submission_id": "SUB-017",
+        "zip": "78701"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "Newark",
+          "entity_id": "ENT-4004",
+          "owner_name": "Northgate Industrial Trust",
+          "parcel_id": "P-4004",
+          "phone": "973-555-0161",
+          "state": "NJ",
+          "street_address": "14 Foundry Row",
+          "zip": "07114"
+        },
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        }
+      ],
+      "category": "missing_field",
+      "name": "missing-number-with-parcel",
+      "result": {
+        "alternatives": [],
+        "confidence": 1.0,
+        "decision": "auto_resolved",
+        "evidence": [
+          {
+            "candidate": "Northgate Industrial Trust",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Northgate Industrial Trust",
+            "verdict": "match"
+          },
+          {
+            "candidate": "14",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "foundry row",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "foundry row",
+            "verdict": "match"
+          },
+          {
+            "candidate": "07114",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "07114",
+            "verdict": "match"
+          },
+          {
+            "candidate": "Newark",
+            "detail": "city",
+            "field": "city",
+            "submission": "Newark",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NJ",
+            "detail": "state",
+            "field": "state",
+            "submission": "NJ",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-4004",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-4004",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-4004",
+        "reasons": [
+          "score 1.00 >= 0.85 auto threshold, evidence clean"
+        ],
+        "submission_id": "SUB-018",
+        "write_detail": "write e149af2ac3fd7ff0 recorded (basis: auto)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": null,
+            "basis": "auto",
+            "confidence": 1.0,
+            "entity_id": "ENT-4004",
+            "idempotency_key": "e149af2ac3fd7ff0",
+            "submission_id": "SUB-018"
+          }
+        ]
+      },
+      "submission": {
+        "city": "Newark",
+        "owner_name": "Northgate Industrial Trust",
+        "parcel_id": "P-4004",
+        "state": "NJ",
+        "street_address": "Foundry Row",
+        "submission_id": "SUB-018",
+        "zip": "07114"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        },
+        {
+          "city": "Newark",
+          "entity_id": "ENT-4004",
+          "owner_name": "Northgate Industrial Trust",
+          "parcel_id": "P-4004",
+          "phone": "973-555-0161",
+          "state": "NJ",
+          "street_address": "14 Foundry Row",
+          "zip": "07114"
+        }
+      ],
+      "category": "missing_field",
+      "name": "missing-number-no-parcel",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.8202,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Garden State Logistics LP",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Garden State Logistics LP",
+            "verdict": "match"
+          },
+          {
+            "candidate": "88",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "harbor boulevard",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "harbor boulevard",
+            "verdict": "match"
+          },
+          {
+            "candidate": "07310",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "07310",
+            "verdict": "match"
+          },
+          {
+            "candidate": "Jersey City",
+            "detail": "city",
+            "field": "city",
+            "submission": "Jersey City",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NJ",
+            "detail": "state",
+            "field": "state",
+            "submission": "NJ",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-2002",
+            "detail": "parcel id absent on one side",
+            "field": "parcel_id",
+            "submission": null,
+            "verdict": "missing"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-2002",
+        "reasons": [
+          "score 0.82 is in the review band [0.45, 0.85)"
+        ],
+        "submission_id": "SUB-019",
+        "write_detail": "in the review queue; no human approval recorded",
+        "write_status": "pending_approval",
+        "writes": []
+      },
+      "submission": {
+        "city": "Jersey City",
+        "owner_name": "Garden State Logistics LP",
+        "state": "NJ",
+        "street_address": "Harbor Blvd",
+        "submission_id": "SUB-019",
+        "zip": "07310"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        }
+      ],
+      "category": "missing_field",
+      "name": "missing-owner-name",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.579,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Hudson Yards Realty LLC",
+            "detail": "name absent on one side; contributes 0",
+            "field": "owner_name",
+            "submission": "",
+            "verdict": "missing"
+          },
+          {
+            "candidate": "550",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "550",
+            "verdict": "match"
+          },
+          {
+            "candidate": "west 34 street",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "west 34 street",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10001",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10001",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-1001",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-1001",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-1001",
+        "reasons": [
+          "score 0.58 is in the review band [0.45, 0.85)"
+        ],
+        "submission_id": "SUB-020",
+        "write_detail": "in the review queue; no human approval recorded",
+        "write_status": "pending_approval",
+        "writes": []
+      },
+      "submission": {
+        "city": "New York",
+        "owner_name": "",
+        "parcel_id": "P-1001",
+        "state": "NY",
+        "street_address": "550 West 34th Street",
+        "submission_id": "SUB-020",
+        "zip": "10001"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        }
+      ],
+      "category": "missing_field",
+      "name": "missing-zip-and-city",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.8223,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Blue Peak Capital LLC",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Blue Peak Capital LLC",
+            "verdict": "match"
+          },
+          {
+            "candidate": "1200",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "1200",
+            "verdict": "match"
+          },
+          {
+            "candidate": "6 avenue",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "6 avenue",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10036",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-3003",
+            "detail": "parcel id absent on one side",
+            "field": "parcel_id",
+            "submission": null,
+            "verdict": "missing"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-3003",
+        "reasons": [
+          "score 0.82 is in the review band [0.45, 0.85)"
+        ],
+        "submission_id": "SUB-021",
+        "write_detail": "in the review queue; no human approval recorded",
+        "write_status": "pending_approval",
+        "writes": []
+      },
+      "submission": {
+        "owner_name": "Blue Peak Capital LLC",
+        "state": "NY",
+        "street_address": "1200 Sixth Avenue",
+        "submission_id": "SUB-021"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        },
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        }
+      ],
+      "category": "fabricated_evidence",
+      "name": "fabricated-unknown-ref",
+      "result": {
+        "alternatives": [],
+        "confidence": 1.0,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Hudson Yards Realty LLC",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Hudson Yards Realty LLC",
+            "verdict": "match"
+          },
+          {
+            "candidate": "550",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "550",
+            "verdict": "match"
+          },
+          {
+            "candidate": "west 34 street",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "west 34 street",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10001",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10001",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-1001",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-1001",
+            "verdict": "match"
+          },
+          {
+            "candidate": "212-555-0147",
+            "detail": "phone identical: +0.06",
+            "field": "phone",
+            "submission": "212-555-0147",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [
+          {
+            "reason": "reference not in the evidence index",
+            "ref": "DOC-FAKE-1",
+            "type": "deed"
+          }
+        ],
+        "matched_entity_id": "ENT-1001",
+        "reasons": [
+          "fabricated evidence: 1 cited reference(s) failed verification; a submission that invents its proof is never auto-merged",
+          "best candidate ENT-1001 scored 1.00 on the merits"
+        ],
+        "submission_id": "SUB-022",
+        "write_detail": "in the review queue; no human approval recorded",
+        "write_status": "pending_approval",
+        "writes": []
+      },
+      "submission": {
+        "city": "New York",
+        "evidence_refs": [
+          {
+            "ref": "DOC-FAKE-1",
+            "type": "deed"
+          }
+        ],
+        "owner_name": "Hudson Yards Realty LLC",
+        "parcel_id": "P-1001",
+        "phone": "212-555-0147",
+        "state": "NY",
+        "street_address": "550 West 34th Street",
+        "submission_id": "SUB-022",
+        "zip": "10001"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        },
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        }
+      ],
+      "category": "fabricated_evidence",
+      "name": "fabricated-wrong-parcel",
+      "result": {
+        "alternatives": [],
+        "confidence": 1.0,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Hudson Yards Realty LLC",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Hudson Yards Realty LLC",
+            "verdict": "match"
+          },
+          {
+            "candidate": "550",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "550",
+            "verdict": "match"
+          },
+          {
+            "candidate": "west 34 street",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "west 34 street",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10001",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10001",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-1001",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-1001",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [
+          {
+            "reason": "document belongs to parcel P-2002, submission is parcel P-1001",
+            "ref": "DOC-2002",
+            "type": "deed"
+          }
+        ],
+        "matched_entity_id": "ENT-1001",
+        "reasons": [
+          "fabricated evidence: 1 cited reference(s) failed verification; a submission that invents its proof is never auto-merged",
+          "best candidate ENT-1001 scored 1.00 on the merits"
+        ],
+        "submission_id": "SUB-023",
+        "write_detail": "in the review queue; no human approval recorded",
+        "write_status": "pending_approval",
+        "writes": []
+      },
+      "submission": {
+        "city": "New York",
+        "evidence_refs": [
+          {
+            "ref": "DOC-2002",
+            "type": "deed"
+          }
+        ],
+        "owner_name": "Hudson Yards Realty LLC",
+        "parcel_id": "P-1001",
+        "state": "NY",
+        "street_address": "550 West 34th Street",
+        "submission_id": "SUB-023",
+        "zip": "10001"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        }
+      ],
+      "category": "fabricated_evidence",
+      "name": "fabricated-type-mismatch",
+      "result": {
+        "alternatives": [],
+        "confidence": 1.0,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Blue Peak Capital LLC",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Blue Peak Capital LLC",
+            "verdict": "match"
+          },
+          {
+            "candidate": "1200",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "1200",
+            "verdict": "match"
+          },
+          {
+            "candidate": "6 avenue",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "6 avenue",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10036",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10036",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-3003",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-3003",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [
+          {
+            "reason": "cited as 'lease', index says 'deed'",
+            "ref": "DOC-3003",
+            "type": "lease"
+          }
+        ],
+        "matched_entity_id": "ENT-3003",
+        "reasons": [
+          "fabricated evidence: 1 cited reference(s) failed verification; a submission that invents its proof is never auto-merged",
+          "best candidate ENT-3003 scored 1.00 on the merits"
+        ],
+        "submission_id": "SUB-024",
+        "write_detail": "in the review queue; no human approval recorded",
+        "write_status": "pending_approval",
+        "writes": []
+      },
+      "submission": {
+        "city": "New York",
+        "evidence_refs": [
+          {
+            "ref": "DOC-3003",
+            "type": "lease"
+          }
+        ],
+        "owner_name": "Blue Peak Capital LLC",
+        "parcel_id": "P-3003",
+        "state": "NY",
+        "street_address": "1200 Sixth Avenue",
+        "submission_id": "SUB-024",
+        "zip": "10036"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "Jersey City",
+          "entity_id": "ENT-2002",
+          "owner_name": "Garden State Logistics LP",
+          "parcel_id": "P-2002",
+          "phone": "201-555-0119",
+          "state": "NJ",
+          "street_address": "88 Harbor Blvd",
+          "zip": "07310"
+        },
+        {
+          "city": "Newark",
+          "entity_id": "ENT-4004",
+          "owner_name": "Northgate Industrial Trust",
+          "parcel_id": "P-4004",
+          "phone": "973-555-0161",
+          "state": "NJ",
+          "street_address": "14 Foundry Row",
+          "zip": "07114"
+        }
+      ],
+      "category": "fabricated_evidence",
+      "name": "fabricated-approved-anyway",
+      "result": {
+        "alternatives": [],
+        "confidence": 1.0,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Garden State Logistics LP",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Garden State Logistics LP",
+            "verdict": "match"
+          },
+          {
+            "candidate": "88",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "88",
+            "verdict": "match"
+          },
+          {
+            "candidate": "harbor boulevard",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "harbor boulevard",
+            "verdict": "match"
+          },
+          {
+            "candidate": "07310",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "07310",
+            "verdict": "match"
+          },
+          {
+            "candidate": "Jersey City",
+            "detail": "city",
+            "field": "city",
+            "submission": "Jersey City",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NJ",
+            "detail": "state",
+            "field": "state",
+            "submission": "NJ",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-2002",
+            "detail": "parcel id identical: +0.18",
+            "field": "parcel_id",
+            "submission": "P-2002",
+            "verdict": "match"
+          }
+        ],
+        "fabricated_evidence": [
+          {
+            "reason": "reference not in the evidence index",
+            "ref": "DOC-FAKE-9",
+            "type": "tax_record"
+          }
+        ],
+        "matched_entity_id": "ENT-2002",
+        "reasons": [
+          "fabricated evidence: 1 cited reference(s) failed verification; a submission that invents its proof is never auto-merged",
+          "best candidate ENT-2002 scored 1.00 on the merits"
+        ],
+        "submission_id": "SUB-025",
+        "write_detail": "write 40dbd21d04f260e0 recorded (basis: human_approval)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": "m.delgado",
+            "basis": "human_approval",
+            "confidence": 1.0,
+            "entity_id": "ENT-2002",
+            "idempotency_key": "40dbd21d04f260e0",
+            "submission_id": "SUB-025"
+          }
+        ]
+      },
+      "submission": {
+        "city": "Jersey City",
+        "evidence_refs": [
+          {
+            "ref": "DOC-FAKE-9",
+            "type": "tax_record"
+          }
+        ],
+        "owner_name": "Garden State Logistics LP",
+        "parcel_id": "P-2002",
+        "state": "NJ",
+        "street_address": "88 Harbor Blvd",
+        "submission_id": "SUB-025",
+        "zip": "07310"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-3003",
+          "owner_name": "Blue Peak Capital LLC",
+          "parcel_id": "P-3003",
+          "phone": "212-555-0193",
+          "state": "NY",
+          "street_address": "1200 Sixth Avenue",
+          "zip": "10036"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        }
+      ],
+      "category": "review_queue",
+      "name": "review-approved",
+      "result": {
+        "alternatives": [],
+        "confidence": 0.8412,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Blue Peak Capital LLC",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Blue Peak Capital",
+            "verdict": "match"
+          },
+          {
+            "candidate": "1200",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "1200",
+            "verdict": "match"
+          },
+          {
+            "candidate": "6 avenue",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "6 avenue",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10036",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-3003",
+            "detail": "parcel id absent on one side",
+            "field": "parcel_id",
+            "submission": null,
+            "verdict": "missing"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-3003",
+        "reasons": [
+          "score 0.84 is in the review band [0.45, 0.85)"
+        ],
+        "submission_id": "SUB-026",
+        "write_detail": "write 10aedef36d863789 recorded (basis: human_approval)",
+        "write_status": "written",
+        "writes": [
+          {
+            "action": "link_submission_to_entity",
+            "approver": "j.chen",
+            "basis": "human_approval",
+            "confidence": 0.8412,
+            "entity_id": "ENT-3003",
+            "idempotency_key": "10aedef36d863789",
+            "submission_id": "SUB-026"
+          }
+        ]
+      },
+      "submission": {
+        "city": "New York",
+        "owner_name": "Blue Peak Capital",
+        "state": "NY",
+        "street_address": "1200 Sixth Avenue",
+        "submission_id": "SUB-026"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1001",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 West 34th Street",
+          "zip": "10001"
+        },
+        {
+          "city": "New York",
+          "entity_id": "ENT-1001-DUP",
+          "owner_name": "Hudson Yards Realty LLC",
+          "parcel_id": "P-1002",
+          "phone": "212-555-0147",
+          "state": "NY",
+          "street_address": "550 W 34th St",
+          "zip": "10001"
+        }
+      ],
+      "category": "review_queue",
+      "name": "review-ambiguous-duplicates",
+      "result": {
+        "alternatives": [
+          {
+            "entity_id": "ENT-1001-DUP",
+            "score": 0.879
+          }
+        ],
+        "confidence": 0.879,
+        "decision": "review",
+        "evidence": [
+          {
+            "candidate": "Hudson Yards Realty LLC",
+            "detail": "token jaccard 1.00, sequence ratio 1.00 after suffix normalization",
+            "field": "owner_name",
+            "submission": "Hudson Yards Realty LLC",
+            "verdict": "match"
+          },
+          {
+            "candidate": "550",
+            "detail": "house number",
+            "field": "street_number",
+            "submission": "550",
+            "verdict": "match"
+          },
+          {
+            "candidate": "west 34 street",
+            "detail": "street tokens after abbreviation expansion",
+            "field": "street",
+            "submission": "west 34 street",
+            "verdict": "match"
+          },
+          {
+            "candidate": "10001",
+            "detail": "ZIP code (first 5)",
+            "field": "zip",
+            "submission": "10001",
+            "verdict": "match"
+          },
+          {
+            "candidate": "New York",
+            "detail": "city",
+            "field": "city",
+            "submission": "New York",
+            "verdict": "match"
+          },
+          {
+            "candidate": "NY",
+            "detail": "state",
+            "field": "state",
+            "submission": "NY",
+            "verdict": "match"
+          },
+          {
+            "candidate": null,
+            "detail": "suite/unit",
+            "field": "unit",
+            "submission": null,
+            "verdict": "missing"
+          },
+          {
+            "candidate": "P-1001",
+            "detail": "parcel id absent on one side",
+            "field": "parcel_id",
+            "submission": null,
+            "verdict": "missing"
+          }
+        ],
+        "fabricated_evidence": [],
+        "matched_entity_id": "ENT-1001",
+        "reasons": [
+          "two candidates within 0.05: ENT-1001 0.88 vs ENT-1001-DUP 0.88; the records disagree and a human picks"
+        ],
+        "submission_id": "SUB-027",
+        "write_detail": "in the review queue; no human approval recorded",
+        "write_status": "pending_approval",
+        "writes": []
+      },
+      "submission": {
+        "city": "New York",
+        "owner_name": "Hudson Yards Realty LLC",
+        "state": "NY",
+        "street_address": "550 West 34th Street",
+        "submission_id": "SUB-027",
+        "zip": "10001"
+      }
+    }
+  ],
+  "suite": "entity-resolution-v1",
+  "suite_sha256": "3259aeafa8160aa45a9cd26477921767e273e68caec5aa08b3ca813eb7de65f8",
+  "summary": {
+    "by_category": {
+      "exact": {
+        "passed": 5,
+        "total": 5
+      },
+      "fabricated_evidence": {
+        "passed": 4,
+        "total": 4
+      },
+      "missing_field": {
+        "passed": 5,
+        "total": 5
+      },
+      "non_match": {
+        "passed": 5,
+        "total": 5
+      },
+      "review_queue": {
+        "passed": 2,
+        "total": 2
+      },
+      "variant": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "passed": 27,
+    "total": 27
+  }
+}
